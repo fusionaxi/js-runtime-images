@@ -12,10 +12,10 @@
   "scripts": {
     "images": "bun src/cli.ts",
     "matrix": "bun src/cli.ts matrix",
-    "lint": "bun --bun eslint . --max-warnings=0",
-    "lint:fix": "bun --bun eslint . --fix --max-warnings=0",
-    "format": "bun --bun prettier --write .",
-    "format:check": "bun --bun prettier --check .",
+    "lint": "oxlint . --max-warnings=0",
+    "lint:fix": "oxlint . --fix --max-warnings=0",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
     "test": "bun test tests/unit",
     "test:coverage": "bun test tests/unit --coverage --coverage-reporter=text --coverage-reporter=lcov",
     "test:images": "bun test tests/images --timeout 120000",
@@ -25,15 +25,12 @@
     "sonar:upload": "bunx --bun @sonar/scan@latest"
   },
   "dependencies": {
-    "@nodevu/core": "1.1.0"
+    "@nodevu/core": "2.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@types/bun": "1.4.4",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "prettier": "3.10.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "8.72.2"
+    "@types/bun": "1.4.5",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2"
   }
 }

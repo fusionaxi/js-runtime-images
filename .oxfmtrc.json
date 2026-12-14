@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "endOfLine": "lf",
+  "proseWrap": "preserve",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/node_modules/",
+    "**/dist/",
+    "coverage/",
+    ".artifacts/",
+    ".idea/",
+    ".vscode/",
+    ".cursor/",
+    "AGENTS.md",
+    "bun.lock",
+    "LICENSE",
+    "NOTICE"
+  ]
+}

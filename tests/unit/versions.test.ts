@@ -11,7 +11,7 @@ import { createPlan } from '../../src/matrix.ts'
 import { config, nodeIndex, nodeIndexWithNextLts, schedule } from './fixtures.ts'
 
 const nodeData = await nodevu({
-  fetch: async (url) => ({ json: async () => (url.endsWith('index.json') ? nodeIndex : schedule) }),
+  fetch: async (url) => Response.json(url.endsWith('index.json') ? nodeIndex : schedule),
   now: '2026-10-20T00:00:00Z'
 })
 

@@ -10,7 +10,7 @@ bun run check
 bun run test:coverage
 ```
 
-Prettier handles formatting, and ESLint handles code quality using the TypeScript recommended rules plus type-aware promise checks for `src/` and the test suites. Configuration lives in `.prettierrc.json`, `.prettierignore`, and `eslint.config.js`. All commands run through Bun. `bun run check` checks formatting, linting, types, and unit tests without rewriting files; CI also enforces these checks.
+Oxfmt handles formatting, and Oxlint handles code quality using the TypeScript recommended rules plus type-aware promise checks for `src/` and the test suites. Configuration lives in `.oxfmtrc.json` and `.oxlintrc`. All commands run through Bun. `bun run check` checks formatting, linting, types, and unit tests without rewriting files; CI also enforces these checks.
 
 ## SonarCloud coverage
 
