@@ -57,6 +57,13 @@ export function selectNodeReleases(data: unknown, now = new Date()): Release[] {
       throw new Error('Invalid Node.js support data.')
     const dates = line.support.phases.dates
     if (!isRecord(dates)) throw new Error('Invalid Node.js support dates.')
+    // nodevu can infer EOL for historical lines with no schedule dates.
+    if (
+      dates.start === undefined &&
+      dates.end === undefined &&
+      line.support.phases.current === 'end'
+    )
+      continue
     const time = now.getTime()
     if (releaseDate(dates.start) > time || time >= releaseDate(dates.end)) continue
     if (!isRecord(line.releases)) throw new Error('Invalid Node.js releases.')
@@ -65,6 +72,8 @@ export function selectNodeReleases(data: unknown, now = new Date()): Release[] {
     for (const entry of Object.values(line.releases)) {
       if (!isRecord(entry) || !isRecord(entry.semver))
         throw new Error('Invalid Node.js release entry.')
+      if (typeof entry.semver.raw === 'string' && /^v?\d+\.\d+\.\d+-/.test(entry.semver.raw))
+        continue
       const normalized = version(entry.semver.raw)
       if (`v${normalized.split('.')[0]}` !== major)
         throw new Error('Node.js release does not match its major.')
@@ -151,7 +160,12 @@ export async function resolveVersions(
         ? Promise.resolve([{ version: version(options.node), default: true }])
         : nodevu({
             // Keep bounded retries, timeouts, and injectable feeds for offline tests.
-            fetch: async (url) => ({ json: () => json(url) }),
+            fetch: async (url) => ({
+              ok: true,
+              status: 200,
+              statusText: 'OK',
+              json: () => json(url)
+            }),
             now: now.toISOString(),
             urls: {
               schedule: 'https://raw.githubusercontent.com/nodejs/Release/main/schedule.json'
