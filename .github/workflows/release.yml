@@ -70,7 +70,7 @@ jobs:
           path: .artifacts
       # Keep both architectures under the same digest for the smoke tests.
       - name: Enable the containerd image store
-        uses: docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5
         with:
           daemon-config: |
             {
